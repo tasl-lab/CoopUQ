@@ -34,7 +34,7 @@ class UnityCRunner(CRunner):
 
                 ogm_obs, lidar, vec_obs, human_obs = self.prepare_obs(obs)
 
-                ogm_pred, ogm_pred_entropy, costs = self.predict_occupancy(lidar, vec_obs)
+                ogm_pred, ogm_pred_entropy, costs = self.predict_occupancy(lidar, vec_obs, dones=dones)
                 obs = np.concatenate((ogm_pred.reshape(self.n_rollout_threads, self.num_agents, -1), vec_obs.reshape(self.n_rollout_threads, self.num_agents, -1)), axis=-1)
 
                 data = obs, rewards, costs, dones, infos, values, cost_values, actions, action_log_probs, rnn_states, rnn_states_critic, rnn_states_cost_critic
@@ -91,6 +91,7 @@ class UnityCRunner(CRunner):
 
         self.log_file.close()
         self.eval_log_file.close()
+        self.close_comm()
 
     def warmup(self):
         obs = self.envs.reset()
@@ -125,15 +126,23 @@ class UnityCRunner(CRunner):
 
         return ogm_obs, lidar, vec_obs, human_obs
 
-    def predict_occupancy(self, lidar, vec_obs, is_eval=False):
-        """Cooperative forecast for every robot, plus the per-step cost when constrained."""
+    def predict_occupancy(self, lidar, vec_obs, is_eval=False, dones=None):
+        """Cooperative forecast for every robot, plus the per-step cost when constrained.
+
+        With --comm_model other than perfect, the exchange of features between the robots goes
+        through a communication model (cosim/comm.py); `dones` marks robots that respawn."""
         ogm_obs = []
         ogm_pred_entropy = []
 
         batch_size = self.n_eval_rollout_threads if is_eval else self.n_rollout_threads
 
-        self._middle_fusion_prediction(lidar, vec_obs, batch_size,
-                                       ogm_obs, ogm_pred_entropy)
+        comm = self._comm_model(is_eval)
+        if comm is None:
+            self._middle_fusion_prediction(lidar, vec_obs, batch_size,
+                                           ogm_obs, ogm_pred_entropy)
+        else:
+            from cosim.fusion import comm_middle_fusion
+            comm_middle_fusion(self, lidar, vec_obs, batch_size, ogm_obs, ogm_pred_entropy, comm, dones)
 
         ogm_obs = np.array(np.stack(ogm_obs, axis=1))
 
@@ -178,6 +187,27 @@ class UnityCRunner(CRunner):
             return ogm_obs, ogm_pred_entropy, occ_cost_weight * pred_max_intrusion_costs + self.entropy_cost_weight * entropy_max_intrusion_costs
         else:
             return ogm_obs, ogm_pred_entropy, None
+
+    def _comm_model(self, is_eval):
+        """The communication model of the evaluation or training threads (None: perfect exchange)."""
+        if getattr(self.all_args, 'comm_model', 'perfect') == 'perfect':
+            return None
+        attr = '_comm_eval' if is_eval else '_comm_train'
+        if getattr(self, attr, None) is None:
+            from cosim.comm import make_comm
+            n = self.n_eval_rollout_threads if is_eval else self.n_rollout_threads
+            paths = getattr(self.all_args, 'eval_scenes' if is_eval else 'train_scenes', None)
+            setattr(self, attr, make_comm(self.all_args, n, self.num_agents, env_paths=paths,
+                                          tag='eval' if is_eval else 'train'))
+        return getattr(self, attr)
+
+    def close_comm(self):
+        for attr in ('_comm_eval', '_comm_train'):
+            comm = getattr(self, attr, None)
+            if comm is not None:
+                print('[cosim]', comm.tag, comm.summary())
+                comm.close()
+                setattr(self, attr, None)
 
     def _middle_fusion_prediction(self, lidar, vec_obs, batch_size,
                                   ogm_obs, ogm_pred_entropy):
@@ -415,7 +445,7 @@ class UnityCRunner(CRunner):
                     traj['done'].append(np.asarray(eval_dones).reshape(self.n_eval_rollout_threads, -1).astype(bool))
                     traj['reward'].append(np.asarray(eval_rewards).reshape(self.n_eval_rollout_threads, -1).astype(np.float32))
 
-                ogm_pred, ogm_pred_entropy, costs = self.predict_occupancy(lidar, vec_obs, is_eval=True)
+                ogm_pred, ogm_pred_entropy, costs = self.predict_occupancy(lidar, vec_obs, is_eval=True, dones=eval_dones)
                 eval_obs = np.concatenate((ogm_pred.reshape(self.n_eval_rollout_threads, self.num_agents, -1), vec_obs.reshape(self.n_eval_rollout_threads, self.num_agents, -1)), axis=-1)
 
                 eval_rnn_states[eval_dones == True] = np.zeros(((eval_dones == True).sum(), self.recurrent_N, self.hidden_size), dtype=np.float32)

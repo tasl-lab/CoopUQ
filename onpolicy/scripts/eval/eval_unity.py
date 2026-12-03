@@ -187,6 +187,7 @@ def main(args):
 
     runner = Runner(config)
     runner.eval(all_args.eval_episodes * all_args.episode_length * all_args.n_eval_rollout_threads)
+    runner.close_comm()        # --comm_model: stop the ns-3 processes, write the link summary
 
     runner.eval_log_file.close()
     eval_envs.close()

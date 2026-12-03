@@ -1,0 +1,874 @@
+{
+ "layout": "ood_3_faster",
+ "source": "build:unity_envs/ood_3_faster_n10_Data",
+ "geometry_hash": "d0b1ce7f963de3ca",
+ "room_size_unity_xz": [
+  13.1,
+  13.1
+ ],
+ "frame": "sionna(X,Y,Z) = unity(x,z,y); metres",
+ "materials": {
+  "mat-itu_wood-300mm": {
+   "itu": "wood",
+   "thickness": 0.3
+  },
+  "mat-itu_plasterboard-100mm": {
+   "itu": "plasterboard",
+   "thickness": 0.1
+  },
+  "mat-itu_concrete-100mm": {
+   "itu": "concrete",
+   "thickness": 0.1
+  },
+  "mat-itu_concrete-200mm": {
+   "itu": "concrete",
+   "thickness": 0.2
+  }
+ },
+ "num_objects": 13,
+ "objects": [
+  {
+   "id": "obj-0000",
+   "file": "meshes/0000_obstacle_Cube__11_.ply",
+   "name": "Cube (11)",
+   "path": "Cube (11)",
+   "kind": "box",
+   "role": "obstacle",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "wood",
+   "thickness": 0.3,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     1.7804,
+     0.0,
+     -4.2596
+    ],
+    [
+     2.6996,
+     2.0,
+     -3.3404
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     1.7804,
+     -4.2596,
+     0.0
+    ],
+    [
+     2.6996,
+     -3.3404,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     2.24,
+     1.0,
+     -3.8
+    ],
+    "axes": [
+     [
+      -0.707107,
+      0.0,
+      0.707107
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      -0.707107,
+      0.0,
+      -0.707107
+     ]
+    ],
+    "half": [
+     0.5,
+     1.0,
+     0.15
+    ]
+   }
+  },
+  {
+   "id": "obj-0001",
+   "file": "meshes/0001_obstacle_Cube__13_.ply",
+   "name": "Cube (13)",
+   "path": "Cube (13)",
+   "kind": "box",
+   "role": "obstacle",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "plasterboard",
+   "thickness": 0.1,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     -0.82,
+     0.0,
+     4.03
+    ],
+    [
+     0.18,
+     2.0,
+     4.13
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     -0.82,
+     4.03,
+     0.0
+    ],
+    [
+     0.18,
+     4.13,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     -0.32,
+     1.0,
+     4.08
+    ],
+    "axes": [
+     [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      -1.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    "half": [
+     0.05,
+     1.0,
+     0.5
+    ]
+   }
+  },
+  {
+   "id": "obj-0002",
+   "file": "meshes/0002_obstacle_Cube__14_.ply",
+   "name": "Cube (14)",
+   "path": "Cube (14)",
+   "kind": "box",
+   "role": "obstacle",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "wood",
+   "thickness": 0.3,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     -3.86,
+     0.0,
+     2.81
+    ],
+    [
+     -2.86,
+     2.0,
+     3.11
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     -3.86,
+     2.81,
+     0.0
+    ],
+    [
+     -2.86,
+     3.11,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     -3.36,
+     1.0,
+     2.96
+    ],
+    "axes": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "half": [
+     0.5,
+     1.0,
+     0.15
+    ]
+   }
+  },
+  {
+   "id": "obj-0003",
+   "file": "meshes/0003_wall_Cube.ply",
+   "name": "Cube",
+   "path": "Cube",
+   "kind": "box",
+   "role": "wall",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "concrete",
+   "thickness": 0.1,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     -6.55,
+     0.0,
+     -6.5
+    ],
+    [
+     -6.45,
+     2.0,
+     6.5
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     -6.55,
+     -6.5,
+     0.0
+    ],
+    [
+     -6.45,
+     6.5,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     -6.5,
+     1.0,
+     0.0
+    ],
+    "axes": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "half": [
+     0.05,
+     1.0,
+     6.5
+    ]
+   }
+  },
+  {
+   "id": "obj-0004",
+   "file": "meshes/0004_obstacle_Cube__5_.ply",
+   "name": "Cube (5)",
+   "path": "Cube (5)",
+   "kind": "box",
+   "role": "obstacle",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "plasterboard",
+   "thickness": 0.1,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     3.55,
+     0.0,
+     -1.74
+    ],
+    [
+     3.65,
+     2.0,
+     1.26
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     3.55,
+     -1.74,
+     0.0
+    ],
+    [
+     3.65,
+     1.26,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     3.6,
+     1.0,
+     -0.24
+    ],
+    "axes": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "half": [
+     0.05,
+     1.0,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "obj-0005",
+   "file": "meshes/0005_obstacle_Cube__7_.ply",
+   "name": "Cube (7)",
+   "path": "Cube (7)",
+   "kind": "box",
+   "role": "obstacle",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "plasterboard",
+   "thickness": 0.1,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     -2.96,
+     0.0,
+     -1.69
+    ],
+    [
+     -2.86,
+     2.0,
+     0.31
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     -2.96,
+     -1.69,
+     0.0
+    ],
+    [
+     -2.86,
+     0.31,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     -2.91,
+     1.0,
+     -0.69
+    ],
+    "axes": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "half": [
+     0.05,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "obj-0006",
+   "file": "meshes/0006_floor_Plane.ply",
+   "name": "Plane",
+   "path": "Plane",
+   "kind": "mesh",
+   "role": "floor",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "concrete",
+   "thickness": 0.2,
+   "layer": 0,
+   "aabb_unity": [
+    [
+     -6.5,
+     -0.0,
+     -6.5
+    ],
+    [
+     6.5,
+     0.0,
+     6.5
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     -6.5,
+     -6.5,
+     -0.0
+    ],
+    [
+     6.5,
+     6.5,
+     0.0
+    ]
+   ],
+   "obb_unity": null
+  },
+  {
+   "id": "obj-0007",
+   "file": "meshes/0007_wall_Cube__3_.ply",
+   "name": "Cube (3)",
+   "path": "Cube (3)",
+   "kind": "box",
+   "role": "wall",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "concrete",
+   "thickness": 0.1,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     -6.5,
+     0.0,
+     6.45
+    ],
+    [
+     6.5,
+     2.0,
+     6.55
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     -6.5,
+     6.45,
+     0.0
+    ],
+    [
+     6.5,
+     6.55,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     0.0,
+     1.0,
+     6.5
+    ],
+    "axes": [
+     [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      -1.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    "half": [
+     0.05,
+     1.0,
+     6.5
+    ]
+   }
+  },
+  {
+   "id": "obj-0008",
+   "file": "meshes/0008_obstacle_Cube__12_.ply",
+   "name": "Cube (12)",
+   "path": "Cube (12)",
+   "kind": "box",
+   "role": "obstacle",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "wood",
+   "thickness": 0.3,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     -0.41,
+     0.0,
+     -0.55
+    ],
+    [
+     0.59,
+     2.0,
+     0.05
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     -0.41,
+     -0.55,
+     0.0
+    ],
+    [
+     0.59,
+     0.05,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     0.09,
+     1.0,
+     -0.25
+    ],
+    "axes": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "half": [
+     0.5,
+     1.0,
+     0.3
+    ]
+   }
+  },
+  {
+   "id": "obj-0009",
+   "file": "meshes/0009_obstacle_Cube__4_.ply",
+   "name": "Cube (4)",
+   "path": "Cube (4)",
+   "kind": "box",
+   "role": "obstacle",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "plasterboard",
+   "thickness": 0.1,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     -3.48,
+     0.0,
+     -4.04
+    ],
+    [
+     -0.48,
+     2.0,
+     -3.94
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     -3.48,
+     -4.04,
+     0.0
+    ],
+    [
+     -0.48,
+     -3.94,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     -1.98,
+     1.0,
+     -3.99
+    ],
+    "axes": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "half": [
+     1.5,
+     1.0,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "obj-0010",
+   "file": "meshes/0010_wall_Cube__1_.ply",
+   "name": "Cube (1)",
+   "path": "Cube (1)",
+   "kind": "box",
+   "role": "wall",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "concrete",
+   "thickness": 0.1,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     6.45,
+     0.05,
+     -6.5
+    ],
+    [
+     6.55,
+     2.05,
+     6.5
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     6.45,
+     -6.5,
+     0.05
+    ],
+    [
+     6.55,
+     6.5,
+     2.05
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     6.5,
+     1.05,
+     0.0
+    ],
+    "axes": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "half": [
+     0.05,
+     1.0,
+     6.5
+    ]
+   }
+  },
+  {
+   "id": "obj-0011",
+   "file": "meshes/0011_wall_Cube__2_.ply",
+   "name": "Cube (2)",
+   "path": "Cube (2)",
+   "kind": "box",
+   "role": "wall",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "concrete",
+   "thickness": 0.1,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     -6.5,
+     0.0,
+     -6.55
+    ],
+    [
+     6.5,
+     2.0,
+     -6.45
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     -6.5,
+     -6.55,
+     0.0
+    ],
+    [
+     6.5,
+     -6.45,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     0.0,
+     1.0,
+     -6.5
+    ],
+    "axes": [
+     [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      -1.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    "half": [
+     0.05,
+     1.0,
+     6.5
+    ]
+   }
+  },
+  {
+   "id": "obj-0012",
+   "file": "meshes/0012_obstacle_Cube__9_.ply",
+   "name": "Cube (9)",
+   "path": "Cube (9)",
+   "kind": "box",
+   "role": "obstacle",
+   "unity_materials": [
+    "Lit"
+   ],
+   "itu_material": "plasterboard",
+   "thickness": 0.1,
+   "layer": 12,
+   "aabb_unity": [
+    [
+     2.15,
+     0.0,
+     3.32
+    ],
+    [
+     4.15,
+     2.0,
+     3.42
+    ]
+   ],
+   "aabb_sionna": [
+    [
+     2.15,
+     3.32,
+     0.0
+    ],
+    [
+     4.15,
+     3.42,
+     2.0
+    ]
+   ],
+   "obb_unity": {
+    "center": [
+     3.15,
+     1.0,
+     3.37
+    ],
+    "axes": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "half": [
+     1.0,
+     1.0,
+     0.05
+    ]
+   }
+  }
+ ]
+}

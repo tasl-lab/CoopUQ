@@ -474,5 +474,14 @@ def get_config():
         default=1.0,
     )
 
-    
+    # Network co-simulation of the cooperative-forecasting exchange (cosim/, docs/cosim.md).
+    # The default, perfect, keeps the original code path: every robot gets every peer's feature
+    # of the same step, with no latency, loss or range limit.
+    try:
+        from cosim.comm import add_comm_args
+    except ImportError:          # cosim/ not on the path: only the perfect exchange is available
+        parser.add_argument("--comm_model", type=str, default="perfect", choices=["perfect"])
+    else:
+        add_comm_args(parser)
+
     return parser
